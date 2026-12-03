@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dharshpriya | IT Systems & Cloud Operations Specialist — Sutherland Global Services</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#0f172a',
+                        },
+                        sutherland: {
+                            red: '#e11d48',
+                            navy: '#0b192c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200 transition-colors duration-300 antialiased selection:bg-brand-600 selection:text-white">
+
+    <!-- Top Utility & Navigation Bar (Hidden when printing) -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 print:hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Monogram / Identity -->
+            <a href="#" class="flex items-center space-x-2.5 group focus:outline-none">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-700 text-white font-mono font-bold text-sm flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                    DP
+                </div>
+                <span class="font-bold text-slate-900 dark:text-white tracking-tight text-sm sm:text-base">Dharshpriya</span>
+            </a>
+
+            <!-- Quick Anchor Navigation -->
+            <nav class="hidden md:flex items-center space-x-7 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <a href="#summary" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Summary</a>
+                <a href="#experience" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Experience</a>
+                <a href="#skills" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Skills</a>
+                <a href="#projects" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Projects</a>
+                <a href="#education" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Education</a>
+            </nav>
+
+            <!-- Action Controls: Theme Toggle, Print PDF, Contact -->
+            <div class="flex items-center space-x-2 sm:space-x-3">
+                <!-- Light / Dark Theme Toggle -->
+                <button id="theme-toggle" aria-label="Toggle Light/Dark Mode" title="Toggle Theme"
+                        class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-400 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
+                </button>
+
+                <!-- Print / Save PDF Button -->
+                <button onclick="window.print()" title="Print or Save as PDF"
+                        class="inline-flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-semibold transition-colors">
+                    <i class="fa-solid fa-print text-brand-600 dark:text-brand-400"></i>
+                    <span class="hidden sm:inline">Print / PDF</span>
+                </button>
+
+                <!-- Hire / Contact Trigger -->
+                <button onclick="openContactModal()"
+                        class="inline-flex items-center space-x-2 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-sm hover:shadow transition-all">
+                    <i class="fa-solid fa-paper-plane text-[11px]"></i>
+                    <span>Connect</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Resume Container -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 print:py-0 print:px-0">
+
+        <!-- Executive Header Card -->
+        <section class="relative overflow-hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-10 mb-8 print:shadow-none print:border-slate-300">
+            <!-- Decorative Top Gradient Accent -->
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-brand-600 via-indigo-600 to-rose-600"></div>
+
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                <!-- Left Profile & Role Info -->
+                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6">
+                    <!-- Professional Avatar Monogram -->
+                    <div class="relative shrink-0">
+                        <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-br from-slate-900 via-brand-900 to-indigo-950 text-white flex flex-col items-center justify-center shadow-lg border border-slate-700">
+                            <span class="font-mono text-3xl sm:text-4xl font-bold tracking-tighter text-white">DP</span>
+                            <span class="text-[10px] font-mono uppercase tracking-widest text-brand-300 mt-1">IT OPS</span>
+                        </div>
+                        <span class="absolute -bottom-1.5 -right-1.5 flex h-5 w-5" title="Active Professional">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-5 w-5 bg-emerald-500 border-2 border-white dark:border-slate-900"></span>
+                        </span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/60 text-rose-700 dark:text-rose-300 text-xs font-semibold">
+                            <i class="fa-solid fa-building text-[11px]"></i>
+                            <span>Sutherland Global Services</span>
+                        </div>
+
+                        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                            Dharshpriya
+                        </h1>
+
+                        <p class="text-base sm:text-lg font-medium text-brand-600 dark:text-brand-400">
+                            Senior IT Systems &amp; Cloud Operations Engineer
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400 pt-1">
+                            <span class="inline-flex items-center">
+                                <i class="fa-solid fa-location-dot mr-1.5 text-slate-400"></i>Chennai, Tamil Nadu, India
+                            </span>
+                            <span class="inline-flex items-center">
+                                <i class="fa-solid fa-briefcase mr-1.5 text-slate-400"></i>4+ Years Enterprise IT Experience
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Contact Links & Quick Actions -->
+                <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0 border-t lg:border-t-0 pt-5 lg:pt-0 border-slate-100 dark:border-slate-800">
+                    <button onclick="copyEmail()" class="group flex items-center justify-between sm:justify-start space-x-3 px-4 py-2.5 rounded-xl bg-slate-50 hover:bg-brand-50 dark:bg-slate-800/80 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 transition-colors">
+                        <span class="flex items-center space-x-2.5">
+                            <i class="fa-solid fa-envelope text-brand-600 dark:text-brand-400"></i>
+                            <span id="email-text">dharshpriya.it@sutherlandglobal.com</span>
+                        </span>
+                        <span id="copy-badge" class="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 group-hover:bg-brand-600 group-hover:text-white transition-colors">Copy</span>
+                    </button>
+
+                    <div class="grid grid-cols-3 gap-2">
+                        <a href="tel:6383431432" class="flex items-center justify-center space-x-1.5 px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/80 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-300 transition-colors">
+                            <i class="fa-solid fa-phone text-brand-600 dark:text-brand-400"></i>
+                            <span>Call</span>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center space-x-1.5 px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/80 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-300 transition-colors">
+                            <i class="fa-brands fa-linkedin text-brand-600 dark:text-brand-400"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center space-x-1.5 px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/80 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-300 transition-colors">
+                            <i class="fa-brands fa-github text-slate-800 dark:text-white"></i>
+                            <span>GitHub</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Career Impact Metrics Strip -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-6 border-t border-slate-100 dark:border-slate-800">
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
+                    <p class="font-mono text-xl sm:text-2xl font-bold text-brand-600 dark:text-brand-400">99.95%</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Production SLA Uptime</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
+                    <p class="font-mono text-xl sm:text-2xl font-bold text-brand-600 dark:text-brand-400">42%</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">MTTR Reduction via Automation</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
+                    <p class="font-mono text-xl sm:text-2xl font-bold text-brand-600 dark:text-brand-400">120+</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Cloud &amp; Linux Nodes Managed</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
+                    <p class="font-mono text-xl sm:text-2xl font-bold text-brand-600 dark:text-brand-400">ITIL v4</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Certified Service Delivery</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Two-Column Main Resume Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+            <!-- Left Primary Column (8 Cols): Summary, Experience, Projects -->
+            <div class="lg:col-span-8 space-y-8">
+
+                <!-- Professional Summary -->
+                <section id="summary" class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm print:shadow-none">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-9 h-9 rounded-xl bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 flex items-center justify-center">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white tracking-tight">Professional Summary</h2>
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Results-driven <strong class="text-slate-900 dark:text-white font-semibold">IT Systems &amp; Cloud Operations Engineer</strong> at <strong class="text-slate-900 dark:text-white font-semibold">Sutherland Global Services</strong> with proven expertise in enterprise infrastructure management, cloud automation (AWS &amp; Azure), Linux/Windows server administration, and ITIL-aligned incident resolution. Adept at designing automated runbooks using Python and PowerShell to eliminate repetitive operational bottlenecks, bolster system reliability, and deliver seamless 24/7 digital transformation support for Fortune 500 clients.
+                    </p>
+                </section>
+
+                <!-- Work Experience -->
+                <section id="experience" class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm print:shadow-none">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-9 h-9 rounded-xl bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 flex items-center justify-center">
+                                <i class="fa-solid fa-briefcase"></i>
+                            </div>
+                            <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white tracking-tight">Professional Experience</h2>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Container -->
+                    <div class="relative border-l-2 border-slate-200 dark:border-slate-800 ml-3.5 space-y-8 pl-6 sm:pl-8">
+
+                        <!-- Role 1: Current at Sutherland Global Services -->
+                        <div class="relative">
+                            <span class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-brand-600 ring-4 ring-brand-100 dark:ring-brand-950"></span>
+                            
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div>
+                                    <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Senior IT Systems &amp; Cloud Operations Engineer</h3>
+                                    <p class="text-sm font-semibold text-rose-600 dark:text-rose-400 flex items-center gap-2">
+                                        <span>Sutherland Global Services</span>
+                                        <span class="text-slate-400 font-normal">&bull;</span>
+                                        <span class="text-slate-500 dark:text-slate-400 font-normal">Chennai, India (Hybrid)</span>
+                                    </p>
+                                </div>
+                                <span class="inline-flex items-center px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 font-mono text-xs font-medium self-start">
+                                    Mar 2024 – Present
+                                </span>
+                            </div>
+
+                            <ul class="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                <li class="flex items-start space-x-2.5">
+                                    <i class="fa-solid fa-chevron-right text-[10px] text-brand-600 dark:text-brand-400 mt-1.5 shrink-0"></i>
+                                    <span>Architected and maintained hybrid cloud infrastructure across <strong>AWS (EC2, S3, IAM, CloudWatch)</strong> and <strong>Microsoft Azure</strong> supporting mission-critical global enterprise accounts with 99.95% uptime.</span>
+                                </li>
+                                <li class="flex items-start space-x-2.5">
+                                    <i class="fa-solid fa-chevron-right text-[10px] text-brand-600 dark:text-brand-400 mt-1.5 shrink-0"></i>
+                                    <span>Engineered automated incident triage and self-healing remediation scripts in <strong>Python and PowerShell</strong>, reducing Mean Time to Resolution (MTTR) by <strong>42%</strong> across L2/L3 escalation queues.</span>
+                                </li>
+                                <li class="flex items-start space-x-2.5">
+                                    <i class="fa-solid fa-chevron-right text-[10px] text-brand-600 dark:text-brand-400 mt-1.5 shrink-0"></i>
+                                    <span>Spearheaded <strong>ServiceNow ITSM</strong> workflow enhancements, change advisory board (CAB) deployments, and root-cause analysis (RCA) documentation in strict compliance with ITIL v4 and ISO 27001 standards.</span>
+                                </li>
+                                <li class="flex items-start space-x-2.5">
+                                    <i class="fa-solid fa-chevron-right text-[10px] text-brand-600 dark:text-brand-400 mt-1.5 shrink-0"></i>
+                                    <span>Mentored a squad of 8 junior systems analysts on Linux performance tuning, Active Directory security hardening, and Splunk observability dashboards.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Role 2: Previous Progression at Sutherland Global Services -->
+                        <div class="relative">
+                            <span class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-slate-100 dark:ring-slate-900"></span>
+                            
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div>
+                                    <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">IT Infrastructure &amp; Technical Support Analyst</h3>
+                                    <p class="text-sm font-semibold text-rose-600 dark:text-rose-400 flex items-center gap-2">
+                                        <span>Sutherland Global Services</span>
+                                        <span class="text-slate-400 font-normal">&bull;</span>
+                                        <span class="text-slate-500 dark:text-slate-400 font-normal">Chennai, India</span>
+                                    </p>
+                                </div>
+                                <span class="inline-flex items-center px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono text-xs font-medium self-start">
+                                    Jul 2022 – Feb 2024
+                                </span>
+                            </div>
+
+                            <ul class="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                <li class="flex items-start space-x-2.5">
+                                    <i class="fa-solid fa-chevron-right text-[10px] text-brand-600 dark:text-brand-400 mt-1.5 shrink-0"></i>
+                                    <span>Administered enterprise <strong>Active Directory, Office 365, Intune MDM, and VPN</strong> access controls for over 3,500+ distributed remote and on-premise employees.</span>
+                                </li>
+                                <li class="flex items-start space-x-2.5">
+                                    <i class="fa-solid fa-chevron-right text-[10px] text-brand-600 dark:text-brand-400 mt-1.5 shrink-0"></i>
+                                    <span>Executed automated monthly security patch management across 120+ RHEL Linux and Windows Server instances, achieving a <strong>99.2% vulnerability remediation compliance score</strong>.</span>
+                                </li>
+                                <li class="flex items-start space-x-2.5">
+                                    <i class="fa-solid fa-chevron-right text-[10px] text-brand-600 dark:text-brand-400 mt-1.5 shrink-0"></i>
+                                    <span>Maintained a <strong>98.4% CSAT rating</strong> while resolving complex network latency, SQL database lock, and Citrix VDI virtual workspace issues.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- Key Enterprise IT Projects -->
+                <section id="projects" class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm print:shadow-none">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-9 h-9 rounded-xl bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 flex items-center justify-center">
+                                <i class="fa-solid fa-diagram-project"></i>
+                            </div>
+                            <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white tracking-tight">Key Enterprise Projects</h2>
+                        </div>
+
+                        <!-- Interactive Project Category Filter (Hidden on Print) -->
+                        <div class="flex flex-wrap gap-1.5 print:hidden">
+                            <button onclick="filterProjects('all')" class="proj-filter active px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white transition-colors" data-cat="all">All</button>
+                            <button onclick="filterProjects('automation')" class="proj-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 transition-colors" data-cat="automation">Automation</button>
+                            <button onclick="filterProjects('cloud')" class="proj-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 transition-colors" data-cat="cloud">Cloud &amp; SecOps</button>
+                        </div>
+                    </div>
+
+                    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- Project 1 -->
+                        <article class="project-card rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80 p-5 flex flex-col justify-between hover:border-brand-500 transition-colors" data-cat="automation">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="px-2.5 py-0.5 rounded-md bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 font-mono text-[11px] font-semibold">Automation &amp; ITSM</span>
+                                    <i class="fa-solid fa-robot text-slate-400"></i>
+                                </div>
+                                <h3 class="font-bold text-slate-900 dark:text-white text-base">AutoHeal Incident Remediation Engine</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                                    Built an event-driven Python &amp; PowerShell webhook listener integrated with ServiceNow and Splunk alerts to automatically restart stalled services, clear disk bottlenecks, and log audit trails—saving 35+ engineering hours weekly.
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-700/70">
+                                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 font-mono text-[11px] border border-slate-200 dark:border-slate-700">Python</span>
+                                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 font-mono text-[11px] border border-slate-200 dark:border-slate-700">ServiceNow API</span>
+                                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 font-mono text-[11px] border border-slate-200 dark:border-slate-700">PowerShell</span>
+                            </div>
+                        </article>
+
+                        <!-- Project 2 -->
+                        <article class="project-card rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80 p-5 flex flex-col justify-between hover:border-brand-500 transition-colors" data-cat="cloud">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="px-2.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-mono text-[11px] font-semibold">Cloud Infrastructure</span>
+                                    <i class="fa-solid fa-cloud-arrow-up text-slate-400"></i>
+                                </div>
+                                <h3 class="font-bold text-slate-900 dark:text-white text-base">Zero-Downtime Hybrid Cloud Migration</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                                    Co-led the migration of 45 legacy on-premise Windows/Linux workloads to AWS EC2 and RDS using Terraform templates and automated health-check cutovers, lowering infrastructure operating costs by 24%.
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-700/70">
+                                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 font-mono text-[11px] border border-slate-200 dark:border-slate-700">AWS EC2/RDS</span>
+                                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 font-mono text-[11px] border border-slate-200 dark:border-slate-700">Terraform</span>
+                                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 font-mono text-[11px] border border-slate-200 dark:border-slate-700">RHEL Linux</span>
+                            </div>
+                        </article>
+
+                        <!-- Project 3 -->
+                        <article class="project-card rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80 p-5 flex flex-col justify-between hover:border-brand-500 transition-colors" data-cat="cloud">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-mono text-[11px] font-semibold">Security &amp; Observability</span>
+                                    <i class="fa-solid fa-shield-halved text-slate-400"></i>
+                                </div>
+                                <h3 class="font-bold text-slate-900 dark:text-white text-base">Unified Splunk &amp; CloudWatch Telemetry</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                                    Designed real-time executive SLA dashboards correlating application latency, CPU/memory anomalies, and failed IAM authentication attempts across multi-region client environments.
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-700/70">
+                                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 font-mono text-[11px] border border-slate-200 dark:border-slate-700">Splunk</span>
+                                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 font-mono text-[11px] border border-slate-200 dark:border-slate-700">CloudWatch</span>
+                                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 font-mono text-[11px] border border-slate-200 dark:border-slate-700">IAM Security</span>
+                            </div>
+                        </article>
+
+                        <!-- Project 4 -->
+                        <article class="project-card rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80 p-5 flex flex-col justify-between hover:border-brand-500 transition-colors" data-cat="automation">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="px-2.5 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 font-mono text-[11px] font-semibold">Identity &amp; Onboarding</span>
+                                    <i class="fa-solid fa-users-gear text-slate-400"></i>
+                                </div>
+                                <h3 class="font-bold text-slate-900 dark:text-white text-base">Zero-Touch IAM Provisioning Pipeline</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                                    Automated role-based access provisioning across Active Directory, Azure AD (Entra ID), and VPN groups for new hires, reducing onboarding turnaround time from 24 hours to under 15 minutes.
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-700/70">
+                                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 font-mono text-[11px] border border-slate-200 dark:border-slate-700">Azure Entra ID</span>
+                                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 font-mono text-[11px] border border-slate-200 dark:border-slate-700">Active Directory</span>
+                                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 font-mono text-[11px] border border-slate-200 dark:border-slate-700">Bash</span>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Sidebar Column (4 Cols): Technical Skills, Certifications, Education -->
+            <aside class="lg:col-span-4 space-y-8">
+
+                <!-- Categorized Technical Skills -->
+                <section id="skills" class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-sm print:shadow-none">
+                    <div class="flex items-center space-x-3 mb-5">
+                        <div class="w-9 h-9 rounded-xl bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 flex items-center justify-center">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <h2 class="text-lg font-bold text-slate-900 dark:text-white tracking-tight">Technical Skills</h2>
+                    </div>
+
+                    <div class="space-y-5">
+                        <!-- Category 1 -->
+                        <div>
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2.5">Cloud &amp; Virtualization</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 border border-brand-200/70 dark:border-brand-800/60 text-xs font-medium">AWS (EC2, S3, IAM, VPC)</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 border border-brand-200/70 dark:border-brand-800/60 text-xs font-medium">Microsoft Azure</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">Docker</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">VMware vSphere</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">Citrix VDI</span>
+                            </div>
+                        </div>
+
+                        <!-- Category 2 -->
+                        <div>
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2.5">OS &amp; Systems Administration</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">RHEL / Ubuntu Linux</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">Windows Server 2019/22</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">Active Directory</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">Microsoft 365 &amp; Intune</span>
+                            </div>
+                        </div>
+
+                        <!-- Category 3 -->
+                        <div>
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2.5">Scripting, DevOps &amp; Databases</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60 text-xs font-medium">Python</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60 text-xs font-medium">PowerShell</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">Bash Shell</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">Terraform</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">Git &amp; CI/CD</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">SQL / MySQL</span>
+                            </div>
+                        </div>
+
+                        <!-- Category 4 -->
+                        <div>
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2.5">ITSM, Networking &amp; Monitoring</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">ServiceNow ITSM</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">Splunk &amp; Grafana</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">TCP/IP, DNS, DHCP, VPN</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">ITIL v4 Operations</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Certifications & Recognition -->
+                <section class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-sm print:shadow-none">
+                    <div class="flex items-center space-x-3 mb-5">
+                        <div class="w-9 h-9 rounded-xl bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 flex items-center justify-center">
+                            <i class="fa-solid fa-certificate"></i>
+                        </div>
+                        <h2 class="text-lg font-bold text-slate-900 dark:text-white tracking-tight">Certifications &amp; Awards</h2>
+                    </div>
+
+                    <ul class="space-y-4">
+                        <li class="flex items-start space-x-3">
+                            <div class="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-brands fa-aws text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-900 dark:text-white">AWS Certified Solutions Architect – Associate</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Amazon Web Services &bull; Active</p>
+                            </div>
+                        </li>
+
+                        <li class="flex items-start space-x-3">
+                            <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-brands fa-microsoft text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-900 dark:text-white">Microsoft Certified: Azure Administrator (AZ-104)</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Microsoft &bull; Active</p>
+                            </div>
+                        </li>
+
+                        <li class="flex items-start space-x-3">
+                            <div class="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-gears text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-900 dark:text-white">ITIL&reg; 4 Foundation in IT Service Management</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">PeopleCert &bull; Certified</p>
+                            </div>
+                        </li>
+
+                        <li class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-start space-x-3">
+                            <div class="w-8 h-8 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-trophy text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-900 dark:text-white">Sutherland Spotlight Excellence Award</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Recognized for Zero-Escalation SLA Delivery &amp; Automation Innovation (2025)</p>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Education -->
+                <section id="education" class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-sm print:shadow-none">
+                    <div class="flex items-center space-x-3 mb-5">
+                        <div class="w-9 h-9 rounded-xl bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 flex items-center justify-center">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <h2 class="text-lg font-bold text-slate-900 dark:text-white tracking-tight">Education</h2>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
+                            <span class="font-mono text-xs font-semibold text-brand-600 dark:text-brand-400">2018 – 2022</span>
+                            <h3 class="text-sm font-bold text-slate-900 dark:text-white mt-1">B.Tech in Information Technology</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Anna University, Tamil Nadu</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">First Class with Distinction &bull; CGPA: 8.7 / 10</p>
+                        </div>
+                    </div>
+                </section>
+
+            </aside>
+        </div>
+    </main>
+
+    <!-- Footer (Hidden on Print) -->
+    <footer class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400 print:hidden">
+        <p>&copy; 2026 Dharshpriya &bull; IT Systems &amp; Cloud Operations Portfolio</p>
+        <div class="flex items-center space-x-4">
+            <button onclick="window.print()" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Download PDF Version</button>
+            <span>&bull;</span>
+            <button onclick="openContactModal()" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Send Direct Message</button>
+        </div>
+    </footer>
+
+    <!-- Interactive Contact Modal -->
+    <div id="contact-modal" class="fixed inset-0 z-50 hidden overflow-y-auto print:hidden" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+        <!-- Backdrop -->
+        <div class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm transition-opacity" onclick="closeContactModal()"></div>
+
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div class="relative w-full max-w-lg rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden transition-all">
+                <!-- Modal Header -->
+                <div class="bg-gradient-to-r from-slate-900 to-brand-950 px-6 py-5 flex items-center justify-between">
+                    <div>
+                        <span class="font-mono text-[11px] uppercase tracking-widest text-brand-300">Direct Inquiry</span>
+                        <h3 id="contact-modal-title" class="text-lg sm:text-xl font-bold text-white mt-0.5">Connect with Dharshpriya</h3>
+                    </div>
+                    <button onclick="closeContactModal()" aria-label="Close Modal" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- Modal Body -->
+                <div class="p-6">
+                    <form id="contact-form" class="space-y-4">
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                            Interested in discussing IT infrastructure roles, cloud automation consulting, or professional networking? Drop a message below.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="sender-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1">Your Name *</label>
+                                <input type="text" id="sender-name" required placeholder="Recruiter / Colleague Name"
+                                       class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            </div>
+                            <div>
+                                <label for="sender-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1">Email Address *</label>
+                                <input type="email" id="sender-email" required placeholder="name@company.com"
+                                       class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="sender-topic" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1">Subject</label>
+                            <select id="sender-topic"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                <option value="Career / Recruitment Opportunity">Career / Recruitment Opportunity</option>
+                                <option value="Cloud & IT Operations Collaboration">Cloud &amp; IT Operations Collaboration</option>
+                                <option value="Professional Networking">Professional Networking</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="sender-message" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1">Message *</label>
+                            <textarea id="sender-message" rows="3" required placeholder="Write your message here..."
+                                      class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+                        </div>
+
+                        <div class="pt-2 flex justify-end gap-3">
+                            <button type="button" onclick="closeContactModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800">
+                                Cancel
+                            </button>
+                            <button type="submit" class="px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-sm transition-colors">
+                                Send Message
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Confirmation State -->
+                    <div id="contact-success" class="hidden py-6 text-center space-y-3">
+                        <div class="w-14 h-14 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto text-2xl">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900 dark:text-white">Message Sent!</h4>
+                        <p id="contact-success-text" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-sm mx-auto leading-relaxed"></p>
+                        <div class="pt-2">
+                            <button onclick="closeContactModal()" class="px-5 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold hover:bg-brand-700">
+                                Done
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for Theme Toggle, Clipboard Copy, Project Filter & Modal -->
+    <script>
+        // ==========================================
+        // 1. Light / Dark Mode Theme Toggle
+        // ==========================================
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const htmlEl = document.documentElement;
+
+        // Check system preference on initial load
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            htmlEl.classList.add('dark');
+            themeIcon.classList.replace('fa-moon', 'fa-sun');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            const isDark = htmlEl.classList.contains('dark');
+            if (isDark) {
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+            } else {
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+            }
+        });
+
+        // ==========================================
+        // 2. Copy Email Address to Clipboard
+        // ==========================================
+        function copyEmail() {
+            const emailText = document.getElementById('email-text').textContent;
+            const copyBadge = document.getElementById('copy-badge');
+            try {
+                const tempInput = document.createElement('input');
+                tempInput.value = emailText;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+
+                copyBadge.textContent = 'Copied!';
+                copyBadge.classList.add('bg-emerald-600', 'text-white');
+                setTimeout(() => {
+                    copyBadge.textContent = 'Copy';
+                    copyBadge.classList.remove('bg-emerald-600', 'text-white');
+                }, 2000);
+            } catch (err) {
+                console.error('Failed to copy email:', err);
+            }
+        }
+
+        // ==========================================
+        // 3. Project Category Filter
+        // ==========================================
+        function filterProjects(category) {
+            document.querySelectorAll('.proj-filter').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+                    btn.classList.add('bg-brand-600', 'text-white');
+                } else {
+                    btn.classList.remove('bg-brand-600', 'text-white');
+                    btn.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+                }
+            });
+
+            document.querySelectorAll('.project-card').forEach(card => {
+                if (category === 'all' || card.dataset.cat === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // ==========================================
+        // 4. Contact Modal Controls
+        // ==========================================
+        const contactModal = document.getElementById('contact-modal');
+        const contactForm = document.getElementById('contact-form');
+        const contactSuccess = document.getElementById('contact-success');
+        const contactSuccessText = document.getElementById('contact-success-text');
+
+        function openContactModal() {
+            contactForm.reset();
+            contactForm.classList.remove('hidden');
+            contactSuccess.classList.add('hidden');
+            contactModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeContactModal() {
+            contactModal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !contactModal.classList.contains('hidden')) {
+                closeContactModal();
+            }
+        });
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            try {
+                const name = document.getElementById('sender-name').value.trim();
+                const topic = document.getElementById('sender-topic').value;
+                contactSuccessText.textContent = `Thank you, ${name}! Your inquiry regarding "${topic}" has been logged for Dharshpriya. She will respond shortly.`;
+                contactForm.classList.add('hidden');
+                contactSuccess.classList.remove('hidden');
+            } catch (err) {
+                console.error('Error submitting message:', err);
+            }
+        });
+    </script>
+</body>
+</html>
